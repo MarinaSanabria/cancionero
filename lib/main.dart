@@ -1,4 +1,5 @@
 import 'package:cancionero/config/base/enviroment.dart';
+import 'package:cancionero/shared/colors/colors_scheme.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -29,7 +30,7 @@ class MyApp extends StatelessWidget {
       title: 'Cancionero',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: lightColorScheme,
       ),
       home: const HomeView(),
     );

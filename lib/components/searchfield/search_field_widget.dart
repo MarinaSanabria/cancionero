@@ -28,11 +28,11 @@ class _SearchfieldWidgetState extends State<SearchfieldWidget> {
       child: TextField(
         controller: _searchController,
         decoration: InputDecoration(
-          fillColor: ColorsApp.surfaceVariant(context),
+          fillColor: ColorsApp.outlineVariant(context),
           filled: true,
           hintText: widget.text,
-          focusColor: ColorsApp.surfaceVariant(context),
-          hoverColor: ColorsApp.surfaceVariant(context),
+          focusColor: ColorsApp.outlineVariant(context),
+          hoverColor: ColorsApp.outlineVariant(context),
           suffixIcon: _searchController.text.isEmpty
               ? const Icon(Icons.search)
               : IconButton(

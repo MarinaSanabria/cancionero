@@ -4,7 +4,7 @@ const lightColorScheme = ColorScheme(
   brightness: Brightness.light,
 
   // Primario: azul profundo (calma, espiritualidad)
-  primary: Color(0xff1f3a5f),
+  primary: Color(0xff1e3d72),
   onPrimary: Color(0xffffffff),
   primaryContainer: Color(0xffd6e3ff),
   onPrimaryContainer: Color(0xff0b1c2d),

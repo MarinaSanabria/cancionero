@@ -1,5 +1,5 @@
-import 'package:cancionero/components/button/filter_button.dart';
 import 'package:cancionero/components/searchfield/search_field_widget.dart';
+import 'package:cancionero/shared/colors/colors_app.dart';
 import 'package:cancionero/ui/song_detail/view/song_detail_view.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -9,16 +9,23 @@ import '../../../data/models/song.dart';
 class HomeView extends StatelessWidget {
   const HomeView({super.key});
 
-  @override
-  Widget build(BuildContext context) {
-    final vm = context.watch<HomeViewModel>();
 
-    return Scaffold(appBar: _buildAppBar(vm), body: _buildBody(context, vm));
-  }
+   @override
+Widget build(BuildContext context) {
+  final vm = context.watch<HomeViewModel>();
+
+  return Scaffold(
+    backgroundColor: ColorsApp.surfaceVariant(context), 
+    appBar: _buildAppBar(vm, context),
+    body: _buildBody(context, vm),
+  );
+}
 
   // MARK: AppBar
-  AppBar _buildAppBar(HomeViewModel vm) {
+  AppBar _buildAppBar(HomeViewModel vm, BuildContext context) {
     return AppBar(
+      backgroundColor: ColorsApp.primary(context), 
+      foregroundColor: ColorsApp.onPrimary(context), 
       title: const Padding(
         padding: EdgeInsets.only(left: 16.0),
         child: Text('Cancionero'),
@@ -27,28 +34,45 @@ class HomeView extends StatelessWidget {
         IconButton(
           icon: const Icon(Icons.sort_by_alpha),
           onPressed: vm.changeOrder,
+          color: ColorsApp.onPrimary(context), 
         ),
       ],
     );
   }
 
   // MARK: Body
-  Widget _buildBody(BuildContext context, HomeViewModel vm) {
-    final width = MediaQuery.of(context).size.width;
+Widget _buildBody(BuildContext context, HomeViewModel vm) {
+  final width = MediaQuery.of(context).size.width;
 
-    return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Column(
-        children: [
-          _buildSearch(context, vm, width),
-          const SizedBox(height: 8),
-          _buildFilters(vm),
-          const SizedBox(height: 8),
-          Expanded(child: _buildSongList(context, vm)),
-        ],
-      ),
-    );
-  }
+  return Padding(
+    padding: const EdgeInsets.all(16.0),
+    child: Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            // color: ColorsApp.primary(context),
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            children: [
+              _buildSearch(context, vm, width),
+              const SizedBox(height: 8),
+              _buildFilters(vm, context),
+            ],
+          ),
+        ),
+
+        const SizedBox(height: 12),
+
+        Expanded(
+          child: _buildSongList(context, vm),
+        ),
+      ],
+    ),
+  );
+}
+
 
   // MARK: Sections
   Widget _buildSearch(BuildContext context, HomeViewModel vm, double width) {
@@ -60,38 +84,109 @@ class HomeView extends StatelessWidget {
     );
   }
 
-  Widget _buildFilters(HomeViewModel vm) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: vm.availableTags.map((tag) {
-          return Padding(
-            padding: const EdgeInsets.only(left: 8),
-            child: FilterButton(
-              id: tag.hashCode,
-              name: tag,
-              isSelected: vm.isTagSelected(tag),
-              onTap: (_) => vm.toggleTag(tag),
-            ),
-          );
-        }).toList(),
+Widget _buildFilters(HomeViewModel vm, BuildContext context) {
+  return PopupMenuButton<String>(
+    onSelected: vm.toggleTag,
+    surfaceTintColor: Colors.transparent,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12),
+      side: BorderSide(
+        color: ColorsApp.outlineVariant(context),
+        width: 1,
       ),
-    );
-  }
+    ),
+    elevation: 4,
+    shadowColor: ColorsApp.shadow(context).withOpacity(0.2),
+    color: ColorsApp.outlineVariant(context), 
+    itemBuilder: (_) => vm.availableTags.map((tag) {
+      return PopupMenuItem<String>(
+        value: tag,
+        enabled: false,
+        child: Row(
+          children: [
+            Checkbox(
+              activeColor: ColorsApp.secondary(context),
+              checkColor: ColorsApp.onSecondary(context),
+              value: vm.isTagSelected(tag),
+              onChanged: (_) {
+                vm.toggleTag(tag);
+                Navigator.pop(context);
+              },
+            ),
+            const SizedBox(width: 8),
+            Text(
+              tag,
+              style: TextStyle(
+                color: ColorsApp.onSurface(context),
+              ),
+            ),
+          ],
+        ),
+      );
+    }).toList(),
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: ColorsApp.outlineVariant(context),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: ColorsApp.outlineVariant(context),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.filter_list,
+            size: 18,
+            color: ColorsApp.onSecondaryContainer(context),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            'Filtrar por tags',
+            style: TextStyle(
+              color: ColorsApp.onSecondaryContainer(context),
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
 
-  Widget _buildSongList(BuildContext context, HomeViewModel vm) {
-    return ListView.builder(
-      itemCount: vm.songs.length,
-      itemBuilder: (context, index) {
-        final song = vm.songs[index];
-        return ListTile(
-          title: Text(song.title),
-          subtitle: Text('Tono: ${song.tone}'),
-          onTap: () => _goToDetail(context, song),
-        );
-      },
-    );
-  }
+Widget _buildSongList(BuildContext context, HomeViewModel vm) {
+  return ListView.separated(
+    padding: const EdgeInsets.symmetric(horizontal: 10),
+    itemCount: vm.songs.length,
+    separatorBuilder: (_, __) => Divider(
+      color: ColorsApp.outlineVariant(context),
+      height: 16,
+    ),
+    itemBuilder: (context, index) {
+      final song = vm.songs[index];
+      return ListTile(
+        contentPadding: const EdgeInsets.symmetric(vertical: 4),
+        title: Text(
+          song.title,
+          style: TextStyle(
+            fontWeight: FontWeight.w600,
+            color: ColorsApp.onSurface(context),
+          ),
+        ),
+        subtitle: Text(
+          'Tono: ${song.tone}',
+          style: TextStyle(
+            color: ColorsApp.onSurfaceVariant(context),
+          ),
+        ),
+        onTap: () => _goToDetail(context, song),
+      );
+    },
+  );
+}
+
 
   // MARK: Navigation
   void _goToDetail(BuildContext context, Song song) {
