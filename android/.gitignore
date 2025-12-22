@@ -12,3 +12,11 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+firebase_options_prod.dart
+firebase_options_dev.dart
+firebase_options.dart
+*.env
+.env*
+secrets/
+config/
+credentials/
