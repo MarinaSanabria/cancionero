@@ -49,11 +49,25 @@ app.*.symbols
 # Obfuscation
 app.*.map.json
 
+# Firebase / Configuración
+firebase_options*.dart
+firebase_options.dart
 firebase_options_prod.dart
 firebase_options_dev.dart
-firebase_options.dart
+
+# Archivos de configuración sensibles
 *.env
 .env*
-secrets/
-config/
-credentials/
+.env.local
+.env.production
+.env.development
+
+# Google Services
+google-services.json
+GoogleService-Info.plist
+AppCircleCustomConfig.json
+
+# Variables de entorno
+.env.encrypted
+.env.gpg
+secrets.tar
