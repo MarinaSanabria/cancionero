@@ -27,7 +27,7 @@ firebase_options_dev.dart
 
 # Google Services
 google-services.json
-GoogleService-Info.plist
+GoogleService-Info*.plist
 AppCircleCustomConfig.json
 
 # Variables de entorno
