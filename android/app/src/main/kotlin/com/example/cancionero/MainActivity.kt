@@ -1,4 +1,4 @@
-package com.example.cancionero
+package com.cancionero.app
 
 import io.flutter.embedding.android.FlutterActivity
 

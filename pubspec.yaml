@@ -37,6 +37,12 @@ dependencies:
   provider: ^6.1.5+1
   google_fonts: ^6.3.3
   auto_size_text: ^3.0.0
+  drift: ^2.30.0
+  sqlite3_flutter_libs: ^0.5.41
+  path_provider: ^2.1.5
+  uuid: ^4.5.2
+  firebase_core: ^4.3.0
+  flutter_dotenv: ^6.0.0
 
 dev_dependencies:
   flutter_test:
@@ -48,6 +54,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  build_runner: ^2.10.4
+  drift_dev: ^2.30.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -61,7 +69,9 @@ flutter:
   uses-material-design: true
 
   # To add assets to your application, add an assets section, like this:
-  # assets:
+  assets:
+      - lib/config/env/dev.env
+      - lib/config/env/prod.env
   #   - images/a_dot_burr.jpeg
   #   - images/a_dot_ham.jpeg
 

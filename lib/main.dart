@@ -1,9 +1,17 @@
+import 'package:cancionero/config/base/enviroment.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:provider/provider.dart';
 import 'ui/home/view/home_view.dart';
 import 'ui/home/view_model/home_view_model.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await dotenv.load(fileName: Environment().getEnvFilePath);
+  await Firebase.initializeApp(options: Environment().config.firebaseOptions);
+
   runApp(
     ChangeNotifierProvider(
       create: (_) => HomeViewModel(),
