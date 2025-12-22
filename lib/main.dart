@@ -1,4 +1,6 @@
 import 'package:cancionero/config/base/enviroment.dart';
+import 'package:cancionero/data/local/app_database.dart';
+import 'package:cancionero/data/repositories/song_repository.dart';
 import 'package:cancionero/shared/colors/colors_scheme.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
@@ -13,9 +15,12 @@ void main() async {
   await dotenv.load(fileName: Environment().getEnvFilePath);
   await Firebase.initializeApp(options: Environment().config.firebaseOptions);
 
+  final db = AppDatabase();
+  final repo = SongRepository(db);
+
   runApp(
     ChangeNotifierProvider(
-      create: (_) => HomeViewModel(),
+      create: (_) => HomeViewModel(repo)..loadSongs(),
       child: const MyApp(),
     ),
   );
@@ -29,9 +34,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Cancionero',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: lightColorScheme,
-      ),
+      theme: ThemeData(colorScheme: lightColorScheme),
       home: const HomeView(),
     );
   }

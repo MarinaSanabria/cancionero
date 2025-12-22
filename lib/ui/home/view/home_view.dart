@@ -189,7 +189,7 @@ Widget _buildSongList(BuildContext context, HomeViewModel vm) {
 
 
   // MARK: Navigation
-  void _goToDetail(BuildContext context, Song song) {
+  void _goToDetail(BuildContext context, SongModel song) {
     Navigator.push(
       context,
       MaterialPageRoute(builder: (_) => SongDetailView(song: song)),

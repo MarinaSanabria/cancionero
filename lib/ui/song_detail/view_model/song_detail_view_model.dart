@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../data/models/song.dart';
 
 class SongDetailViewModel extends ChangeNotifier {
-  final Song song;
+  final SongModel song;
 
   bool showChords = true;
 

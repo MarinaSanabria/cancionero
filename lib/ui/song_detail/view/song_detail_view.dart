@@ -7,7 +7,7 @@ import '../../../data/models/song.dart';
 
 
   class SongDetailView extends StatelessWidget {
-  final Song song;
+  final SongModel song;
 
   const SongDetailView({super.key, required this.song});
 
